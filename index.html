@@ -187,7 +187,7 @@ const addLink=(id,u,name)=>{if(links(id).some(l=>l.u===u))return false;S.l[id]=[
 const rich=(x,id)=>{let o='',i=0;for(const m of x.matchAll(URLS)){const u=trim(m[0]),h=okUrl(u);if(!h)continue;o+=esc(x.slice(i,m.index))+`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer" class="tag">${I(ICON.link,14)}<span>${esc(links(id).find(l=>l.u===h)?.name||site(h))}</span></a>`;i=m.index+u.length}return o+esc(x.slice(i))};
 const del=(kind,o)=>{const v=kind+o.k;return o.p===S.me?`<button data-del="${v}" class="del${V.del===v?' sure':''}">${V.del===v?'本当に消す':'消す'}</button>`:''};
 
-const get=t=>({...t,s:'まだ',by:'',...S.ch[t.id]});
+const get=t=>({...t,...S.ch[t.id]});
 const all=()=>TASKS.map(get);
 const day=d=>new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6));
 const left=d=>{const n=new Date();return Math.round((day(d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
